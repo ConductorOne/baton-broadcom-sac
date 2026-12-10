@@ -1,7 +1,7 @@
 # baton-broadcom-sac
 `baton-broadcom-sac` is a connector for Broadcom SAC built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Broadcom SAC API to sync data about users, groups and roles.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -20,14 +20,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_USERNAME=username BATON_PASSWORD=password BATON_TENANT=yourTenant ghcr.io/conductorone/baton-broadcom-sac:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_USERNAME=username BATON_PASSWORD=password BATON_TENANT=yourTenant public.ecr.aws/conductorone/baton-broadcom-sac:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-broadcom-sac/cmd/baton-broadcom-sac@main
 
 BATON_USERNAME=username BATON_PASSWORD=password BATON_TENANT=yourTenant
